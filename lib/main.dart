@@ -44,18 +44,95 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          Text('A random AWESOME idea:'),
+          MainTitleText(),
           BigCard(pair: pair),
 
-          // ↓ Add this.
-          ElevatedButton(
-            onPressed: () {
-              appState.getNext();
-            },
-            child: Text('Next'),
-          ),
+          NextButton(appState: appState),
 
         ],
+      ),
+    );
+  }
+}
+
+class NextButton extends StatelessWidget {
+  const NextButton({
+    super.key,
+    required this.appState,
+  });
+
+  final MyAppState appState;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    final buttonStyle = ButtonStyle(
+      // size
+      minimumSize: WidgetStateProperty.all<Size>(
+        const Size(150, 50),
+      ),
+      // border
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.0),
+          side: BorderSide(
+            color: theme.colorScheme.primary,
+            width: 2.0,
+          ),
+        ),
+      ),
+    );
+
+    final textStyle = TextStyle(
+      fontSize: 20
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: 20,
+        bottom: 20,
+        right: 10,
+        left: 10
+      ),
+      child: ElevatedButton(
+        style: buttonStyle,
+        onPressed: () {
+          appState.getNext();
+        },
+        child: Text(
+          'Next',
+          style: textStyle,
+        ),
+      ),
+    );
+  }
+}
+
+class MainTitleText extends StatelessWidget {
+  const MainTitleText({
+    super.key,
+  });
+  
+  final style = const TextStyle(
+    fontSize: 32,
+    fontWeight: FontWeight.bold,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: 30,
+        bottom: 30,
+        right: 10,
+        left: 10,
+      ),
+      child: Center(
+        child: Text(
+          'Awesome Idea:',
+          style: style, 
+        ),
       ),
     );
   }
