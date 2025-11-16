@@ -60,9 +60,14 @@ class MyHomePage extends StatelessWidget {
 
           BigCard(pair: pair),
 
-          NextButton(appState: appState),
-
-          PreviousButton(appState: appState)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PreviousButton(appState: appState),
+              const SizedBox(width: 10),
+              NextButton(appState: appState),
+            ],
+          ),
         ],
       ),
     );
