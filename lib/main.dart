@@ -28,7 +28,8 @@ class MyAppState extends ChangeNotifier {
   // data fields and variables
   // change notifier to notify listeners when data changes
   var current = WordPair.random(); // declaring is needed to show initial value
-  var wordsHistory = [];
+  var wordsHistory = <WordPair>[];
+  var favorites = <WordPair>[];
 
   void getNext() {
     wordsHistory.add(current);
@@ -45,6 +46,15 @@ class MyAppState extends ChangeNotifier {
       print("No previous word pairs available.");
     }
   } 
+
+  void toggleFavorite() {
+    if (favorites.contains(current)) {
+      favorites.remove(current);
+    } else {
+      favorites.add(current);
+    }
+    notifyListeners();
+  }
 }
 
 class MyHomePage extends StatelessWidget {
@@ -52,6 +62,12 @@ class MyHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     var appState = context.watch<MyAppState>();
     var pair = appState.current;
+    IconData icon;
+    if (appState.favorites.contains([pair])) {
+      icon = Icons.favorite;
+    } else {
+      icon = Icons.favorite_border;
+    }
 
     return Scaffold(
       body: Column(
@@ -68,9 +84,67 @@ class MyHomePage extends StatelessWidget {
               NextButton(appState: appState),
             ],
           ),
+
+          LikeButton(appState: appState, icon: icon),
         ],
       ),
     );
+  }
+}
+
+class LikeButton extends StatelessWidget {
+  const LikeButton({
+    super.key,
+    required this.appState,
+    required this.icon,
+  });
+
+  final MyAppState appState;
+  
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final buttonStyle = ButtonStyle(
+      // size
+      minimumSize: WidgetStateProperty.all<Size>(
+        const Size(340, 50),
+      ),
+      // border
+      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.0),
+          side: BorderSide(
+            color: theme.colorScheme.primary,
+            width: 2.0,
+          ),
+        ),
+      ),
+    );
+    final textStyle = TextStyle(
+      fontSize: 20
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: 10,
+        bottom: 20,
+        right: 10,
+        left: 10
+      ),
+      child: ElevatedButton.icon(
+        style: buttonStyle,
+        onPressed: () {
+          appState.toggleFavorite();
+        },
+        icon: Icon(icon),
+        label: Text(
+          'Like',
+          style: textStyle,
+          ),
+        ),
+      );
   }
 }
 
